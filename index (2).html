@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Relógio Digital Amarelo</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #111, #333);
+        font-family: 'Courier New', monospace;
+    }
+
+    .relogio {
+        background: #000;
+        padding: 30px 60px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.6);
+        border: 3px solid #FFD700;
+    }
+
+    #hora {
+        color: #FFD700;
+        font-size: 70px;
+        letter-spacing: 5px;
+        text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500;
+    }
+
+    .data {
+        text-align: center;
+        margin-top: 10px;
+        color: #FFD700;
+        font-size: 20px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="relogio">
+    <div id="hora">00:00:00</div>
+    <div class="data" id="data"></div>
+</div>
+
+<script>
+function atualizarRelogio() {
+    const agora = new Date();
+
+    let h = String(agora.getHours()).padStart(2, '0');
+    let m = String(agora.getMinutes()).padStart(2, '0');
+    let s = String(agora.getSeconds()).padStart(2, '0');
+
+    document.getElementById('hora').textContent = `${h}:${m}:${s}`;
+
+    let dia = agora.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById('data').textContent = dia;
+}
+
+setInterval(atualizarRelogio, 1000);
+atualizarRelogio();
+</script>
+
+</body>
+</html>
